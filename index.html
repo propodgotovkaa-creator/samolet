@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#143455"><title>Речевой рейс — логопедическая игра</title><style>*{box-sizing:border-box}body{margin:0;color:#173852;background:#f4f7f9;font:16px/1.45 "Inter","Arial",sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:3px solid #dd791c;outline-offset:3px}[hidden]{display:none!important}header{height:65px;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,calc((100vw - 1180px)/2));background:#fff}.brand,.sound,.eyebrow,.chips,.dialoghead,.tickethead,.route,.stats{display:flex;align-items:center}.brand{font-weight:750;gap:10px;font-size:20px;letter-spacing:-.6px}.brandmark{background:#155977;color:white;border-radius:11px;width:35px;height:35px;display:grid;place-items:center;font-size:23px}.sound,.edit,#close{background:transparent;border:0}.sound{gap:8px;font-size:14px;font-weight:600}.sound svg{width:18px;height:18px}.sky{height:clamp(310px,34vw,435px);position:relative;overflow:hidden;background:#b7ddea}#scenery{width:100%;height:100%;display:block}.hero{position:absolute;top:0;bottom:0;left:0;padding:0 0 0 max(5vw,calc((100vw - 1180px)/2));width:52%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(90deg,rgba(233,247,248,.87),rgba(236,248,247,.56) 64%,transparent);pointer-events:none}.eyebrow,.tickethead,small#stage{font-size:12px;font-weight:750;letter-spacing:1.7px}.eyebrow{gap:10px;color:#225368}.eyebrow i{width:24px;height:2px;background:#26768a}h1,h2,p{margin:0}h1{font-size:clamp(48px,5.15vw,80px);line-height:1.04;letter-spacing:-.065em;margin:13px 0}.hero p{font-size:clamp(17px,1.45vw,22px);line-height:1.5}.chips{gap:8px;margin-top:20px}.chips span{border-radius:20px;background:#ffffffc2;border:1px solid #b7ced3;padding:4px 13px;font-size:13px;font-weight:650}.layout{max-width:1280px;margin:auto;padding:30px max(4%,24px) 40px;display:grid;grid-template-columns:1.85fr 1fr;align-items:start;gap:30px}h2{font-size:clamp(24px,2vw,32px);letter-spacing:-.045em}.sub,#hint{color:#526979;margin:4px 0 16px}.settings #types{display:grid;grid-template-columns:1fr 1fr;gap:11px}.choice,.ticket,dialog,#reading,#finish{background:white;border:1px solid #cedbe0;border-radius:15px}.choice{padding:13px 16px}.choice.active{background:#f1fafb;border-color:#25839a;box-shadow:inset 0 0 0 1px #25839a}.pick{display:flex;gap:8px;align-items:center;cursor:pointer;font-size:17px;font-weight:750}.pick input{accent-color:#18758a;width:18px;height:18px;margin:0}.desc{font-size:14px;color:#526979;margin:4px 0 11px}.switchline{border-top:1px solid #dfe8eb;padding-top:10px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}.switchline input{appearance:none;margin:0;flex:none;width:34px;height:20px;border-radius:18px;background:#aabac2;cursor:pointer;position:relative}.switchline input:after{content:'';position:absolute;left:3px;top:3px;width:14px;height:14px;background:white;border-radius:50%;transition:.18s}.switchline input:checked{background:#18768b}.switchline input:checked:after{transform:translateX(14px)}.ticket{overflow:hidden;box-shadow:0 5px 18px #18374a0b}.tickethead{background:#193e58;color:#fff;padding:12px 21px;justify-content:space-between}.tickethead b{font-size:22px;line-height:1}.ticketbody{padding:18px 21px 20px}.route{justify-content:space-between;gap:14px;border-bottom:1px dashed #b8c8ce;padding-bottom:17px}.route div:last-child{text-align:right}small{display:block;color:#566e7c;font-size:13px}.route strong{font-size:22px;letter-spacing:-.7px}.path{flex:1;color:#328293;text-align:center;position:relative}.path:before,.path:after{content:'';display:inline-block;width:22%;border-top:1px dashed #95b6bd;vertical-align:middle;margin:0 3px}.stats{justify-content:space-between;margin:15px 0 9px}.stats b{font-size:15px}.edit{font-size:14px;text-decoration:underline;text-underline-offset:4px;color:#23657b;padding:5px 0}.primary{border:0;background:#edaa44;color:#263a42;border-radius:10px;padding:12px 20px;font-weight:750;font-size:16px}.primary:hover{background:#f7b858}.ticket .primary{display:block;width:100%;margin-top:12px}.primary span{margin-right:6px}.playing .hero{display:none}.playing .sky{height:clamp(230px,48vh,560px)}#status{position:absolute;left:5%;bottom:18px;padding:6px 14px;border-radius:18px;background:#ffffffed;font-weight:650}#flight{max-width:960px;text-align:center;margin:0 auto;padding:14px 20px}#progress{display:flex;gap:6px;justify-content:center;margin:0 0 14px}#progress i{height:5px;flex:1;max-width:85px;background:#d0dee3;border-radius:6px}#progress .done{background:#20788a}#reading,#finish{padding:18px 16px}#cards{display:flex;justify-content:center;gap:10px;margin:12px 0 16px}#cards b{background:#eaf5f5;padding:8px 14px;flex:1;border-radius:12px;font-size:clamp(28px,4.3vw,62px);letter-spacing:.025em}#finish p{margin:10px 0 16px}#exit{margin:8px}dialog{width:min(630px,94vw);color:inherit;padding:24px;max-height:92vh}dialog::backdrop{background:#15354888}.dialoghead{justify-content:space-between}#close{font-size:28px}#inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}#inputs input{min-width:0;width:100%;border:1px solid #b5c8d0;border-radius:6px;padding:8px;color:inherit}#inputs [aria-invalid=true]{border:2px solid #ae4128}#error{color:#a13824;margin:12px 0}#stage{color:#247588}
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#143455"><title>Самолёт</title><style>*{box-sizing:border-box}body{margin:0;color:#173852;background:#f4f7f9;font:16px/1.45 "Inter","Arial",sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:3px solid #dd791c;outline-offset:3px}[hidden]{display:none!important}header{height:65px;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,calc((100vw - 1180px)/2));background:#fff}.brand,.sound,.eyebrow,.chips,.dialoghead,.tickethead,.route,.stats{display:flex;align-items:center}.brand{font-weight:750;gap:10px;font-size:20px;letter-spacing:-.6px}.brandmark{background:#155977;color:white;border-radius:11px;width:35px;height:35px;display:grid;place-items:center;font-size:23px}.sound,.edit,#close{background:transparent;border:0}.sound{gap:8px;font-size:14px;font-weight:600}.sound svg{width:18px;height:18px}.sky{height:clamp(310px,34vw,435px);position:relative;overflow:hidden;background:#b7ddea}#scenery{width:100%;height:100%;display:block}.hero{position:absolute;top:0;bottom:0;left:0;padding:0 0 0 max(5vw,calc((100vw - 1180px)/2));width:52%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(90deg,rgba(233,247,248,.87),rgba(236,248,247,.56) 64%,transparent);pointer-events:none}.eyebrow,.tickethead,small#stage{font-size:12px;font-weight:750;letter-spacing:1.7px}.eyebrow{gap:10px;color:#225368}.eyebrow i{width:24px;height:2px;background:#26768a}h1,h2,p{margin:0}h1{font-size:clamp(48px,5.15vw,80px);line-height:1.04;letter-spacing:-.065em;margin:13px 0}.hero p{font-size:clamp(17px,1.45vw,22px);line-height:1.5}.chips{gap:8px;margin-top:20px}.chips span{border-radius:20px;background:#ffffffc2;border:1px solid #b7ced3;padding:4px 13px;font-size:13px;font-weight:650}.layout{max-width:1280px;margin:auto;padding:30px max(4%,24px) 40px;display:grid;grid-template-columns:1.85fr 1fr;align-items:start;gap:30px}h2{font-size:clamp(24px,2vw,32px);letter-spacing:-.045em}.sub,#hint{color:#526979;margin:4px 0 16px}.settings #types{display:grid;grid-template-columns:1fr 1fr;gap:11px}.choice,.ticket,dialog,#reading,#finish{background:white;border:1px solid #cedbe0;border-radius:15px}.choice{padding:13px 16px}.choice.active{background:#f1fafb;border-color:#25839a;box-shadow:inset 0 0 0 1px #25839a}.pick{display:flex;gap:8px;align-items:center;cursor:pointer;font-size:17px;font-weight:750}.pick input{accent-color:#18758a;width:18px;height:18px;margin:0}.desc{font-size:14px;color:#526979;margin:4px 0 11px}.switchline{border-top:1px solid #dfe8eb;padding-top:10px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}.switchline input{appearance:none;margin:0;flex:none;width:34px;height:20px;border-radius:18px;background:#aabac2;cursor:pointer;position:relative}.switchline input:after{content:'';position:absolute;left:3px;top:3px;width:14px;height:14px;background:white;border-radius:50%;transition:.18s}.switchline input:checked{background:#18768b}.switchline input:checked:after{transform:translateX(14px)}.ticket{overflow:hidden;box-shadow:0 5px 18px #18374a0b}.tickethead{background:#193e58;color:#fff;padding:12px 21px;justify-content:space-between}.tickethead b{font-size:22px;line-height:1}.ticketbody{padding:18px 21px 20px}.route{justify-content:space-between;gap:14px;border-bottom:1px dashed #b8c8ce;padding-bottom:17px}.route div:last-child{text-align:right}small{display:block;color:#566e7c;font-size:13px}.route strong{font-size:22px;letter-spacing:-.7px}.path{flex:1;color:#328293;text-align:center;position:relative}.path:before,.path:after{content:'';display:inline-block;width:22%;border-top:1px dashed #95b6bd;vertical-align:middle;margin:0 3px}.stats{justify-content:space-between;margin:15px 0 9px}.stats b{font-size:15px}.edit{font-size:14px;text-decoration:underline;text-underline-offset:4px;color:#23657b;padding:5px 0}.primary{border:0;background:#edaa44;color:#263a42;border-radius:10px;padding:12px 20px;font-weight:750;font-size:16px}.primary:hover{background:#f7b858}.ticket .primary{display:block;width:100%;margin-top:12px}.primary span{margin-right:6px}.playing .hero{display:none}.playing .sky{height:clamp(230px,48vh,560px)}#status{position:absolute;left:5%;bottom:18px;padding:6px 14px;border-radius:18px;background:#ffffffed;font-weight:650}#flight{max-width:960px;text-align:center;margin:0 auto;padding:14px 20px}#progress{display:flex;gap:6px;justify-content:center;margin:0 0 14px}#progress i{height:5px;flex:1;max-width:85px;background:#d0dee3;border-radius:6px}#progress .done{background:#20788a}#reading,#finish{padding:18px 16px}#cards{display:flex;justify-content:center;gap:10px;margin:12px 0 16px}#cards b{background:#eaf5f5;padding:8px 14px;flex:1;border-radius:12px;font-size:clamp(28px,4.3vw,62px);letter-spacing:.025em}#finish p{margin:10px 0 16px}#exit{margin:8px}dialog{width:min(630px,94vw);color:inherit;padding:24px;max-height:92vh}dialog::backdrop{background:#15354888}.dialoghead{justify-content:space-between}#close{font-size:28px}#inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}#inputs input{min-width:0;width:100%;border:1px solid #b5c8d0;border-radius:6px;padding:8px;color:inherit}#inputs [aria-invalid=true]{border:2px solid #ae4128}#error{color:#a13824;margin:12px 0}#stage{color:#247588}
 @media(max-width:780px){.layout{grid-template-columns:1fr;gap:20px}.hero{width:62%}.sky{height:300px}.ticket{max-width:none}.settings #types{gap:8px}}
 @media(max-width:530px){header{height:54px}.brand{font-size:17px}.sky{height:280px}.hero{justify-content:flex-start;padding-top:18px;width:80%;background:linear-gradient(90deg,#ebf7f9b8,transparent)}h1{font-size:43px;margin:7px 0}.hero p{font-size:15px}.chips{margin-top:10px}.layout{padding:20px 13px}.choice{padding:11px 10px}.desc,.switchline{font-size:12px}.settings #types{grid-template-columns:repeat(2,minmax(0,1fr))}.playing .sky{height:33vh}#cards{flex-wrap:wrap}#cards b{font-size:32px;flex:auto}#flight{padding:12px 8px}dialog{padding:15px}}
 body{background:#f3f5f1;color:#123e45}header{background:#fcfbf6}.brandmark,.tickethead{background:#154f55}.hero{background:linear-gradient(90deg,#f3f8f5de,#edf5f39e 53%,transparent);width:53%}.eyebrow{color:#155a60}.primary{background:#ffbf62;color:#332b1f}.layout{grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr)}.selectLabel{display:block;font-size:14px;font-weight:700;margin:12px 0 5px}.settings #types{display:block;width:100%;border:1px solid #9db7b6;border-radius:10px;color:inherit;padding:12px 30px 12px 13px;font:inherit;background:#fff}.typePanel{padding:15px 16px;background:#fff;border-radius:10px;border:1px solid #d7e1df;margin-top:12px}.typePanel p{color:#596f71;margin:4px 0 0}.typePanel .switchline{margin-top:12px}.playing{overflow:hidden}.playing header{display:none}.playing .sky,.playing #flight{position:fixed;inset:0;margin:0;padding:0;height:100%;height:100dvh;width:100%;max-width:none;border:0}.playing #flight{pointer-events:none;display:grid;place-items:center}.playing #flight button,.playing #reading,.playing #finish{pointer-events:auto}.hud{position:absolute;top:max(14px,env(safe-area-inset-top));left:3%;right:3%;display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.pill,.routeHud,#controls button{background:#f9fdf3ed;color:#153e46;border:1px solid #ffffffa3;box-shadow:0 3px 18px #143d4a27;border-radius:14px;padding:9px 16px;font-weight:650}.routeHud{min-width:170px}.playing #status{position:static;background:none;padding:0;font-size:15px}.playing #progress{margin:6px 0 0;gap:3px}.playing #progress i{height:3px}.playing #exit{margin:0}.playing #reading,.playing #finish{background:#fffdf6f7;width:min(730px,94vw);padding:clamp(16px,3vw,32px);border-radius:22px;box-shadow:0 20px 90px #12384c55;animation:arrive .38s ease-out;max-height:75dvh;overflow:auto}.playing #reading p{color:#536d72;margin:5px 0 12px}#cards b{background:#e8f3ed;font-size:clamp(24px,3.5vw,48px);overflow-wrap:anywhere;flex:1 1 auto}.playing #stage{color:#287067}.playing #reading h2{margin-top:4px}.playing #controls{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));right:4%;display:grid;gap:7px;text-align:center}#controls span{font-size:14px;color:#fff;text-shadow:0 1px 4px #182e37}#controls button{font-size:24px;display:flex;align-items:center;justify-content:center;gap:10px;min-width:128px;touch-action:none;user-select:none}#controls b{font-size:16px}#controls button:active{background:#ffd292}@keyframes arrive{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 @media(max-width:780px){.layout{grid-template-columns:1fr}.hero{width:70%}}
 @media(max-width:530px){.hero{width:94%;background:linear-gradient(140deg,#f6faf8d9,transparent 70%)}.chips{gap:4px}.chips span{font-size:11px}.pill,.routeHud{font-size:13px;padding:7px 9px}.routeHud{min-width:120px}.playing #status{font-size:13px}#cards{flex-direction:column}#cards b{font-size:clamp(24px,7.2vw,36px);padding:5px}.playing #controls{grid-template-columns:1fr 1fr;left:6%;right:6%}#controls span{grid-column:1/-1}#controls button{min-width:0}.playing #reading{padding:18px}}
 @media(prefers-reduced-motion:reduce){.playing #reading,.playing #finish{animation:none}}
+body:not(.playing) .sky{height:clamp(250px,48vh,520px)}.layout{max-width:980px;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:25px}.layout .selectLabel{margin:0 0 6px}.typePanel{border:0;background:transparent;padding:0;margin:0}.typePanel .switchline{border:0;padding:0;gap:16px;justify-content:flex-start}.actions{display:flex;align-items:center;gap:15px}.actions .pill{display:flex;align-items:center;gap:4px;font-size:14px}.actions svg{width:18px;height:18px}.playing #progress{margin:0}.routeHud{align-self:center}.playing #finish .primary{margin-top:18px}@media(max-width:780px){.layout{grid-template-columns:1fr}.actions{flex-wrap:wrap}.actions .primary{margin-left:auto}}
 </style></head><body>
-<header><div class="brand"><span class="brandmark" aria-hidden="true">✈</span> Речевой рейс</div><button id="sound" class="sound" aria-pressed="true"></button></header>
-<main><section class="sky"><canvas id="scenery" aria-label="Пассажирский самолёт над речной долиной"></canvas><div class="hero"><div class="eyebrow"><i></i> ЛОГОПЕДИЧЕСКАЯ ИГРА</div><h1>Речевой рейс</h1><p>Управляй самолётом, обходи тучи<br>и читай слова по пути в аэропорт.</p><div class="chips"><span>14 типов слов</span><span>6 этапов</span><span>18 слов</span></div></div></section>
-<div id="menu" class="layout"><section class="settings"><h2>Настройка полёта</h2><p class="sub">Выберите тип слоговой структуры по Марковой.</p><label class="selectLabel" for="types">Слоговая структура</label><select id="types"></select><div class="typePanel"><strong id="chosen"></strong><p id="examples"></p><div id="vowels"></div></div></section>
-<aside><div class="ticket"><div class="tickethead"><span>ПОСАДОЧНЫЙ ТАЛОН</span><b aria-hidden="true">✈</b></div><div class="ticketbody"><div class="route"><div><small>Вылет</small><strong>Старт</strong></div><div class="path">✈</div><div><small>Прибытие</small><strong>Аэропорт</strong></div></div><div class="stats"><div><small>Структура</small><b id="ticketType"></b></div><div><small>Чтение</small><b>6 × 3 слова</b></div></div><button class="edit" id="edit">Изменить слова</button><button class="primary" id="start"><span aria-hidden="true">✈</span> Начать полёт</button></div></div></aside></div>
-<section id="flight" hidden><div class="hud"><button id="exit" class="pill">В меню</button><div class="routeHud"><strong id="status" role="status"></strong><div id="progress"></div></div><button id="flySound" class="pill"></button></div><div id="controls" hidden><span>Облетай тучи</span><button id="up" aria-label="Поднять самолёт">↑ <b>Вверх</b></button><button id="down" aria-label="Снизить самолёт">↓ <b>Вниз</b></button></div><div id="reading" role="dialog" aria-labelledby="readTitle" hidden><small id="stage"></small><h2 id="readTitle">Прочитай три слова</h2><p>После чтения нажмите «Летим дальше».</p><div id="cards"></div><button id="next" class="primary">Летим дальше</button></div><div id="finish" hidden><h2>Отлично! Самолёт долетел до аэропорта!</h2><p>Прочитано 18 слов из 18.</p><button class="primary" id="again">Новый полёт</button></div></section>
+<main><section class="sky"><canvas id="scenery" aria-label="Пассажирский самолёт над речной долиной"></canvas></section>
+<div id="menu" class="layout"><section class="settings"><label class="selectLabel" for="types">Слоговая структура по Марковой</label><select id="types"></select><div class="typePanel"><div id="vowels"></div></div></section>
+<div class="actions"><button class="edit" id="edit">Изменить слова</button><button id="sound" class="pill" aria-label="Звук"></button><button class="primary" id="start">Начать полёт</button></div></div>
+<section id="flight" hidden><div class="hud"><button id="exit" class="pill">В меню</button><div class="routeHud"><div id="progress"></div></div><button id="flySound" class="pill"></button></div><div id="controls" hidden><button id="up" aria-label="Поднять самолёт">↑ <b>Вверх</b></button><button id="down" aria-label="Снизить самолёт">↓ <b>Вниз</b></button></div><div id="reading" role="dialog" aria-labelledby="readTitle" hidden><h2 id="readTitle">Прочитай слова</h2><div id="cards"></div><button id="next" class="primary">Летим дальше</button></div><div id="finish" hidden><h2>Отлично! Самолёт долетел до аэропорта!</h2><button class="primary" id="again">Новый полёт</button></div></section>
 </main><dialog id="editor"><form id="wordForm"><div class="dialoghead"><h2>Слова для полёта</h2><button type="button" id="close" aria-label="Закрыть">×</button></div><p id="hint"></p><div id="inputs"></div><p role="alert" id="error"></p><button class="primary">Сохранить слова</button></form></dialog>
 <script>const descriptions = [
   'Два открытых слога',
@@ -107,6 +107,7 @@ function validWord(word, type, second) {
   const quiet = matchMedia('(prefers-reduced-motion: reduce)');
   let w = 1, h = 1, phase = 'menu', elapsed = 0, clock = 0, last = 0;
   let level = .44, target = .44, runwayTravel = 0, clouds = [], bump = 0;
+  let wheelAngle = 0;
   let landingHeight = .44, completed = false;
   function resize() {
     const rect = canvas.getBoundingClientRect();
@@ -188,13 +189,16 @@ function validWord(word, type, second) {
     if(deployment <= 0) return;
     ctx.save();
     ctx.scale(1,deployment);
-    const radius=width*.015;
+    const radius=Math.max(3,width*.019);
     for(const [px,py] of [[.28,.15],[-.13,.24],[-.08,.23]]) {
       const x=width*px, y=height*py;
       ctx.strokeStyle='#5e6c74';ctx.lineWidth=width*.009;
       ctx.beginPath();ctx.moveTo(x-width*.013,y);ctx.lineTo(x,height*.55);ctx.stroke();
       ctx.fillStyle='#26343c';ctx.beginPath();ctx.ellipse(x,height*.55,radius*.84,radius,0,0,Math.PI*2);ctx.fill();
-      ctx.fillStyle='#9ba7ad';ctx.beginPath();ctx.arc(x,height*.55,radius*.37,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#9ba7ad';ctx.beginPath();ctx.arc(x,height*.55,radius*.64,0,Math.PI*2);ctx.fill();
+      ctx.save();ctx.translate(x,height*.55);ctx.scale(.84,1);ctx.rotate(wheelAngle);
+      ctx.strokeStyle="#253747";ctx.lineWidth=Math.max(1,radius*.26);ctx.beginPath();ctx.moveTo(-radius*.48,0);ctx.lineTo(radius*.48,0);ctx.stroke();
+      ctx.fillStyle="#fff1ce";ctx.fillRect(radius*.53,-radius*.15,radius*.38,radius*.3);ctx.restore();
     }
     ctx.restore();
   }
@@ -213,7 +217,22 @@ function validWord(word, type, second) {
   }
   function drawObstacle(obstacle, width, x) {
     const height = width * .5;
-    if(available(pictures.cloud)) ctx.drawImage(pictures.cloud,x-width/2,obstacle.level*h-height/2,width,height);
+    const centerY = obstacle.level*h;
+    ctx.save();
+    ctx.filter='brightness(.65) saturate(.48) contrast(1.14)';
+    if(available(pictures.cloud)) ctx.drawImage(pictures.cloud,x-width/2,centerY-height/2,width,height);
+    ctx.filter='none';
+    const strikeTime=elapsed-obstacle.start-1.25;
+    if(strikeTime>=0 && strikeTime<.85){
+      ctx.globalAlpha*=Math.sin(Math.PI*strikeTime/.85);
+      ctx.translate(x,centerY+height*.14);
+      ctx.scale(width,width);
+      ctx.shadowColor='#cdcfff';ctx.shadowBlur=quiet.matches?0:7;
+      ctx.lineJoin='round';ctx.strokeStyle='#edf2ff';ctx.lineWidth=.008;
+      ctx.beginPath();ctx.moveTo(.08,0);ctx.lineTo(.035,.069);ctx.lineTo(.061,.06);ctx.lineTo(.012,.125);ctx.lineTo(.026,.12);ctx.lineTo(-.031,.208);ctx.stroke();
+      ctx.lineWidth=.004;ctx.beginPath();ctx.moveTo(.038,.09);ctx.lineTo(.083,.11);ctx.lineTo(.097,.147);ctx.stroke();
+    }
+    ctx.restore();
   }
   function frame(now) {
     const dt = document.hidden || !last ? 0 : Math.min(.12, (now-last)/1000);
@@ -228,7 +247,12 @@ function validWord(word, type, second) {
     const size=menu?Math.min(w*(w<650?.5:.46),h*1.25):Math.min(w*(w<650?.39:.265),h*.72);
     const ratio=available(pictures.plane)?pictures.plane.naturalHeight/pictures.plane.naturalWidth:1/3;
     const ph=size*ratio;
-    const groundCenter=h*.901-ph*.55-size*.015;
+    const radius=Math.max(3,size*.019);
+    const groundCenter=h*.901-ph*.55-radius;
+    if(takeoff || (landing && lift < .001)) {
+      const speed=takeoff ? ease(t/.45) : 1-ease((t-.8)/.2);
+      wheelAngle=(wheelAngle+dt*speed*19)%(Math.PI*2);
+    }
     const flyX=w*(menu?(w<650?.69:.74):takeoff?mix(.22,.32,ease(t)):landing?mix(.32,.65,ease(t)):parked?.65:.32);
     const old=level;level += (target-level)*(1-Math.exp(-dt*4.2));
     const airY=menu?h*(w<650?.65:.45):landing?landingHeight*h:level*h;
@@ -242,9 +266,9 @@ function validWord(word, type, second) {
       const cloudWidth=Math.min(w*.3,h*.38);
       for(const c of clouds){
         const age=elapsed-c.start;
-        if(age<0||age>7) continue;
+        if(age<0) continue;
         if(c.level===null)c.level=level;
-        const x=w*mix(1.18,-.26,age/7);
+        const x=w*mix(1.10,-.26,age/5);
         const dx=(x-flyX)/(cloudWidth*.38+size*.34);
         const dy=(c.level*h-flyY)/(cloudWidth*.16+ph*.25);
         if(dx*dx+dy*dy<1 && !c.hit){
@@ -252,21 +276,21 @@ function validWord(word, type, second) {
         }
         if(c.hit && dx*dx+dy*dy<1) frontCloud=[c,cloudWidth,x];
         else drawObstacle(c,cloudWidth,x);
+        if(x+cloudWidth*.5 < flyX-size*.5 && !completed){
+          completed=true;window.dispatchEvent(new Event("legdone"));
+        }
       }
     }
     drawPlane(flyX,flyY+bob+turbulence,size,ph,tilt,gear,ground*(1-lift));
     if(frontCloud){
       ctx.save();ctx.globalAlpha=.78;drawObstacle(...frontCloud);ctx.restore();
     }
-    if(phase==='leg' && elapsed>=14 && !completed) {
-      completed=true;window.dispatchEvent(new Event('legdone'));
-    }
     requestAnimationFrame(frame);
   }
   window.flightScene = next => {
     phase=next;elapsed=0;bump=0;
     if(next==='takeoff'||next==='menu') {level=target=.44;runwayTravel=0;}
-    if(next==='leg'){clouds=[{start:0,level:null,hit:false},{start:7,level:null,hit:false}];completed=false;}
+    if(next==='leg'){clouds=[{start:0,level:null,hit:false}];completed=false;}
     if(next==='reading'){target=level;}
     if(next==='landing'){landingHeight=level;target=level;runwayTravel=0;}
   };
@@ -279,6 +303,9 @@ function validWord(word, type, second) {
 })();
 </script><script>'use strict';
 const $ = id => document.getElementById(id);
+const GROUP_SIZE = 3;
+const TOTAL_WORDS = 18;
+const GROUP_COUNT = TOTAL_WORDS / GROUP_SIZE;
 const storageKey = 'rechevoy-reys-v1';
 let settings = {};
 try { settings = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
@@ -292,15 +319,13 @@ function save() {
   try { localStorage.setItem(storageKey, JSON.stringify({type,toggles,custom,muted})); } catch {}
 }
 function wordList() {
-  const list = custom[key()];
-  if (Array.isArray(list) && list.length === 18 && new Set(list).size === 18 && list.every(w => typeof w === 'string' && validWord(w,type,toggles[type]) && (!toggles[type] || /[еёюяи]/.test(w)))) return list.slice();
-  return banks[type][Number(toggles[type])].slice();
+  const defaults = banks[type][Number(toggles[type])];
+  const previous = custom[key()];
+  const saved = Array.isArray(previous) ? previous.filter(w => validWord(w,type,toggles[type])) : [];
+  return [...new Set([...saved, ...defaults])].slice(0,TOTAL_WORDS);
 }
 function refresh() {
   $('types').value=String(type);
-  $('ticketType').textContent='Тип '+(type+1);
-  $('chosen').textContent=descriptions[type];
-  $('examples').textContent=wordList().slice(0,3).join(' · ');
   [...$('vowels').children].forEach((label,i)=>{label.hidden=i!==type;});
 }
 descriptions.forEach((description,i)=>{
@@ -354,7 +379,7 @@ function weatherSound() {
 }
 $('edit').onclick=()=>{
   $('inputs').replaceChildren();$('error').textContent='';
-  $('hint').textContent='Тип '+(type+1)+'. '+descriptions[type]+'. '+(type>=4?'':toggles[type]?'В каждом слове нужна хотя бы одна буква из ряда е, ё, ю, я, и.':'Без букв е, ё, ю, я, и.')+' Каждая строка — один этап.';
+  $('hint').textContent='Тип '+(type+1)+'. '+descriptions[type]+'. '+(type>=4?'':toggles[type]?'В каждом слове нужна хотя бы одна буква из ряда е, ё, ю, я, и.':'Без букв е, ё, ю, я, и.');
   wordList().forEach((w,i)=>{const input=document.createElement('input');input.value=w;input.setAttribute('aria-label','Слово '+(i+1));input.autocomplete='off';$('inputs').append(input);});
   $('editor').showModal();
 };
@@ -374,26 +399,24 @@ $('wordForm').onsubmit=e=>{
   if(first){$('error').textContent=message;first.focus();return;}
   custom[key()]=list;save();refresh();$('editor').close();
 };
-function scene(name,label) {
+function scene(name) {
   $('controls').hidden=name!=='leg';
   window.flightScene(name);
-  $('status').textContent=label;
 }
 function later(fn,ms){clearTimeout(timer);timer=setTimeout(fn,ms);}
 function progress(n) {
   $('progress').replaceChildren();
-  for(let i=0;i<6;i++){const mark=document.createElement('i');if(i<n)mark.className='done';$('progress').append(mark);}
-  $('progress').setAttribute('aria-label','Пройдено этапов: '+n+' из 6');
+  for(let i=0;i<GROUP_COUNT;i++){const mark=document.createElement('i');if(i<n)mark.className='done';$('progress').append(mark);}
+  $('progress').setAttribute('aria-label','Пройдено этапов: '+n+' из '+GROUP_COUNT);
 }
 function readGroup() {
-  scene('reading','Ровный полёт');
-  $('stage').textContent='ЭТАП '+(group+1)+' ИЗ 6';
+  scene('reading');
   $('cards').replaceChildren();
-  words.slice(group*3,group*3+3).forEach(w=>{const b=document.createElement('b');b.textContent=w;$('cards').append(b);});
+  words.slice(group*GROUP_SIZE,(group+1)*GROUP_SIZE).forEach(w=>{const b=document.createElement('b');b.textContent=w;$('cards').append(b);});
   $('reading').hidden=false;$('next').focus({preventScroll:true});
 }
 function leg() {
-  scene('leg','Участок '+(group+1)+' из 6');
+  scene('leg');
 }
 window.addEventListener('legdone',()=>{if(!$('controls').hidden)readGroup();});
 window.addEventListener('turbulence',weatherSound);
@@ -419,19 +442,19 @@ document.addEventListener('keydown',e=>{
 $('start').onclick=()=>{
   if(!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
   words=wordList();group=0;activateAudio();
-  document.body.classList.add('playing');$('menu').hidden=true;$('flight').hidden=false;$('status').hidden=false;$('reading').hidden=true;$('finish').hidden=true;$('exit').hidden=false;
-  window.scrollTo(0,0);progress(0);scene('takeoff','Разбег и взлёт');later(leg,5000);
+  document.body.classList.add('playing');$('menu').hidden=true;$('flight').hidden=false;$('reading').hidden=true;$('finish').hidden=true;$('exit').hidden=false;
+  window.scrollTo(0,0);progress(0);scene('takeoff');later(leg,5000);
 };
 $('next').onclick=()=>{
   if($('reading').hidden) return;
   $('reading').hidden=true;group++;progress(group);
-  if(group<6){leg();return;}
-  scene('landing','Заходим на посадку');
-  later(()=>{scene('parked','В аэропорту');$('finish').hidden=false;$('exit').hidden=true;$('again').focus({preventScroll:true});},6000);
+  if(group<GROUP_COUNT){leg();return;}
+  scene('landing');
+  later(()=>{scene('parked');$('finish').hidden=false;$('exit').hidden=true;$('again').focus({preventScroll:true});},6000);
 };
 function menu(){
   clearTimeout(timer);$('controls').hidden=true;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});window.flightScene('menu');if(audio)audio.suspend().catch(()=>{});
-  $('flight').hidden=true;$('status').hidden=true;$('menu').hidden=false;document.body.classList.remove('playing');$('start').focus({preventScroll:true});window.scrollTo(0,0);
+  $('flight').hidden=true;$('menu').hidden=false;document.body.classList.remove('playing');$('start').focus({preventScroll:true});window.scrollTo(0,0);
 }
 $('exit').onclick=menu;$('again').onclick=menu;
 </script></body></html>
