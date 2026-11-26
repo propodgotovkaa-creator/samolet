@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#143455"><title>Речевой рейс — логопедическая игра</title><style>*{box-sizing:border-box}body{margin:0;color:#173852;background:#f4f7f9;font:16px/1.45 "Inter","Arial",sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:3px solid #dd791c;outline-offset:3px}[hidden]{display:none!important}header{height:65px;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,calc((100vw - 1180px)/2));background:#fff}.brand,.sound,.eyebrow,.chips,.dialoghead,.tickethead,.route,.stats{display:flex;align-items:center}.brand{font-weight:750;gap:10px;font-size:20px;letter-spacing:-.6px}.brandmark{background:#155977;color:white;border-radius:11px;width:35px;height:35px;display:grid;place-items:center;font-size:23px}.sound,.edit,#close{background:transparent;border:0}.sound{gap:8px;font-size:14px;font-weight:600}.sound svg{width:18px;height:18px}.sky{height:clamp(310px,34vw,435px);position:relative;overflow:hidden;background:#b7ddea}#scenery{width:100%;height:100%;display:block}.hero{position:absolute;top:0;bottom:0;left:0;padding:0 0 0 max(5vw,calc((100vw - 1180px)/2));width:52%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(90deg,rgba(233,247,248,.87),rgba(236,248,247,.56) 64%,transparent);pointer-events:none}.eyebrow,.tickethead,small#stage{font-size:12px;font-weight:750;letter-spacing:1.7px}.eyebrow{gap:10px;color:#225368}.eyebrow i{width:24px;height:2px;background:#26768a}h1,h2,p{margin:0}h1{font-size:clamp(48px,5.15vw,80px);line-height:1.04;letter-spacing:-.065em;margin:13px 0}.hero p{font-size:clamp(17px,1.45vw,22px);line-height:1.5}.chips{gap:8px;margin-top:20px}.chips span{border-radius:20px;background:#ffffffc2;border:1px solid #b7ced3;padding:4px 13px;font-size:13px;font-weight:650}.layout{max-width:1280px;margin:auto;padding:30px max(4%,24px) 40px;display:grid;grid-template-columns:1.85fr 1fr;align-items:start;gap:30px}h2{font-size:clamp(24px,2vw,32px);letter-spacing:-.045em}.sub,#hint{color:#526979;margin:4px 0 16px}.settings #types{display:grid;grid-template-columns:1fr 1fr;gap:11px}.choice,.ticket,dialog,#reading,#finish{background:white;border:1px solid #cedbe0;border-radius:15px}.choice{padding:13px 16px}.choice.active{background:#f1fafb;border-color:#25839a;box-shadow:inset 0 0 0 1px #25839a}.pick{display:flex;gap:8px;align-items:center;cursor:pointer;font-size:17px;font-weight:750}.pick input{accent-color:#18758a;width:18px;height:18px;margin:0}.desc{font-size:14px;color:#526979;margin:4px 0 11px}.switchline{border-top:1px solid #dfe8eb;padding-top:10px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}.switchline input{appearance:none;margin:0;flex:none;width:34px;height:20px;border-radius:18px;background:#aabac2;cursor:pointer;position:relative}.switchline input:after{content:'';position:absolute;left:3px;top:3px;width:14px;height:14px;background:white;border-radius:50%;transition:.18s}.switchline input:checked{background:#18768b}.switchline input:checked:after{transform:translateX(14px)}.ticket{overflow:hidden;box-shadow:0 5px 18px #18374a0b}.tickethead{background:#193e58;color:#fff;padding:12px 21px;justify-content:space-between}.tickethead b{font-size:22px;line-height:1}.ticketbody{padding:18px 21px 20px}.route{justify-content:space-between;gap:14px;border-bottom:1px dashed #b8c8ce;padding-bottom:17px}.route div:last-child{text-align:right}small{display:block;color:#566e7c;font-size:13px}.route strong{font-size:22px;letter-spacing:-.7px}.path{flex:1;color:#328293;text-align:center;position:relative}.path:before,.path:after{content:'';display:inline-block;width:22%;border-top:1px dashed #95b6bd;vertical-align:middle;margin:0 3px}.stats{justify-content:space-between;margin:15px 0 9px}.stats b{font-size:15px}.edit{font-size:14px;text-decoration:underline;text-underline-offset:4px;color:#23657b;padding:5px 0}.primary{border:0;background:#edaa44;color:#263a42;border-radius:10px;padding:12px 20px;font-weight:750;font-size:16px}.primary:hover{background:#f7b858}.ticket .primary{display:block;width:100%;margin-top:12px}.primary span{margin-right:6px}.playing .hero{display:none}.playing .sky{height:clamp(230px,48vh,560px)}#status{position:absolute;left:5%;bottom:18px;padding:6px 14px;border-radius:18px;background:#ffffffed;font-weight:650}#flight{max-width:960px;text-align:center;margin:0 auto;padding:14px 20px}#progress{display:flex;gap:6px;justify-content:center;margin:0 0 14px}#progress i{height:5px;flex:1;max-width:85px;background:#d0dee3;border-radius:6px}#progress .done{background:#20788a}#reading,#finish{padding:18px 16px}#cards{display:flex;justify-content:center;gap:10px;margin:12px 0 16px}#cards b{background:#eaf5f5;padding:8px 14px;flex:1;border-radius:12px;font-size:clamp(28px,4.3vw,62px);letter-spacing:.025em}#finish p{margin:10px 0 16px}#exit{margin:8px}dialog{width:min(630px,94vw);color:inherit;padding:24px;max-height:92vh}dialog::backdrop{background:#15354888}.dialoghead{justify-content:space-between}#close{font-size:28px}#inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}#inputs input{min-width:0;width:100%;border:1px solid #b5c8d0;border-radius:6px;padding:8px;color:inherit}#inputs [aria-invalid=true]{border:2px solid #ae4128}#error{color:#a13824;margin:12px 0}#stage{color:#247588}
+@media(max-width:780px){.layout{grid-template-columns:1fr;gap:20px}.hero{width:62%}.sky{height:300px}.ticket{max-width:none}.settings #types{gap:8px}}
+@media(max-width:530px){header{height:54px}.brand{font-size:17px}.sky{height:280px}.hero{justify-content:flex-start;padding-top:18px;width:80%;background:linear-gradient(90deg,#ebf7f9b8,transparent)}h1{font-size:43px;margin:7px 0}.hero p{font-size:15px}.chips{margin-top:10px}.layout{padding:20px 13px}.choice{padding:11px 10px}.desc,.switchline{font-size:12px}.settings #types{grid-template-columns:repeat(2,minmax(0,1fr))}.playing .sky{height:33vh}#cards{flex-wrap:wrap}#cards b{font-size:32px;flex:auto}#flight{padding:12px 8px}dialog{padding:15px}}
+</style></head><body>
+<header><div class="brand"><span class="brandmark" aria-hidden="true">✈</span> Речевой рейс</div><button id="sound" class="sound" aria-pressed="true"></button></header>
+<main><section class="sky"><canvas id="scenery" aria-label="Пассажирский самолёт над речной долиной"></canvas><div class="hero"><div class="eyebrow"><i></i> ЛОГОПЕДИЧЕСКАЯ ИГРА</div><h1>Речевой рейс</h1><p>Читай слова и помоги самолёту<br>долететь до аэропорта.</p><div class="chips"><span>6 этапов</span><span>18 слов</span></div></div><span id="status" hidden role="status"></span></section>
+<div id="menu" class="layout"><section class="settings"><h2>Настройка полёта</h2><p class="sub">Выберите тип слоговой структуры по Марковой.</p><div id="types"></div></section>
+<aside><div class="ticket"><div class="tickethead"><span>ПОСАДОЧНЫЙ ТАЛОН</span><b aria-hidden="true">✈</b></div><div class="ticketbody"><div class="route"><div><small>Вылет</small><strong>Старт</strong></div><div class="path">✈</div><div><small>Прибытие</small><strong>Аэропорт</strong></div></div><div class="stats"><div><small>Структура</small><b id="ticketType"></b></div><div><small>Чтение</small><b>6 × 3 слова</b></div></div><button class="edit" id="edit">Изменить слова</button><button class="primary" id="start"><span aria-hidden="true">✈</span> Начать полёт</button></div></div></aside></div>
+<section id="flight" hidden><div id="progress"></div><div id="reading" hidden><small id="stage"></small><h2>Прочитай слова</h2><div id="cards"></div><button id="next" class="primary">Летим дальше</button></div><div id="finish" hidden><h2>Отлично! Самолёт долетел до аэропорта!</h2><p>Прочитано 18 слов из 18.</p><button class="primary" id="again">Новый полёт</button></div><button id="exit" class="edit">В меню</button></section>
+</main><dialog id="editor"><form id="wordForm"><div class="dialoghead"><h2>Слова для полёта</h2><button type="button" id="close" aria-label="Закрыть">×</button></div><p id="hint"></p><div id="inputs"></div><p role="alert" id="error"></p><button class="primary">Сохранить слова</button></form></dialog>
+<script>const banks = [
+  ['мама папа баба ваза рама лапа рука нога коза сова луна вода муха ухо оса рыба губы зубы',
+   'лиса пила зима кеды дети сани река дыня тётя няня дядя люди море поле небо лето кино перо'],
+  ['молоко собака корова лопата ворона сорока дорога работа погода голова борода ворота болото золото радуга канава панама курага',
+   'малина машина кабина газета монета берёза рябина калина мимоза телега пижама полено колено колесо сапоги пироги кубики лисица'],
+  ['дом кот мак нос рот рак сом суп лук дуб бык дым сыр шар жук сад сок пол',
+   'лес кит лис рис мир мяч люк мёд мел мех лев лёд лён пёс пир тир гид ёж'],
+  ['банан вагон батон гамак канат каток совок топор комар баран сапог салат томат закат завод носок паром табун',
+   'лимон диван веник пакет билет пилот пирог букет петух жираф пенал ковёр козёл мешок щенок орех кисель олень']
+].map(pair => pair.map(group => group.split(' ')));
+
+function validWord(word, type, second) {
+  if (!/^[а-яё]+$/u.test(word) || (!second && /[еёюяи]/u.test(word))) return false;
+  // Represent consonant and vowel sounds. A soft or hard sign adds no syllable.
+  let shape = '';
+  let previous = '';
+  for (const letter of word) {
+    if (/[аеёиоуыэюя]/u.test(letter)) {
+      if (/[еёюя]/u.test(letter) && (!previous || /[аеёиоуыэюяьъ]/u.test(previous))) shape += 'C';
+      shape += 'V';
+    } else if (!/[ьъ]/u.test(letter)) shape += 'C';
+    previous = letter;
+  }
+  return [/^C?VC?V$/, /^C?VC?VC?V$/, /^C?VC$/, /^C?VC?VC$/][type].test(shape);
+}
+</script><script>(() => {
+  'use strict';
+  const canvas = document.getElementById('scenery');
+  if (!canvas) return;
+  const g = canvas.getContext('2d');
+  if (!g) return;
+  const tau = Math.PI * 2;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let width = 1, height = 1, mode = 'menu', since = performance.now(), last = since;
+  let distance = 0, clock = 0;
+  const clamp = x => Math.min(1, Math.max(0, x));
+  function ease(x) { x = clamp(x); return x*x*(3-2*x); }
+  function grad(x, y, u, v, colors) {
+    const a = g.createLinearGradient(x, y, u, v);
+    colors.forEach(([p, c]) => a.addColorStop(p, c));
+    return a;
+  }
+  function path(d, fill, stroke, weight = 1) {
+    const p = new Path2D(d);
+    if (fill) { g.fillStyle = fill; g.fill(p); }
+    if (stroke) { g.strokeStyle = stroke; g.lineWidth = weight; g.stroke(p); }
+  }
+  function oval(x, y, rx, ry, fill, tilt = 0) {
+    g.beginPath(); g.ellipse(x,y,rx,ry,tilt,0,tau); g.fillStyle=fill; g.fill();
+  }
+  function polygon(points,color) {
+    g.beginPath(); points.forEach(([x,y], i) => i ? g.lineTo(x,y) : g.moveTo(x,y));
+    g.closePath(); g.fillStyle=color; g.fill();
+  }
+  function noise(i, seed) {
+    const n = Math.sin(i*127.1+seed*311.7)*43758.5453;
+    return n-Math.floor(n);
+  }
+  function puff(x,y,s,storm=false) {
+    g.save(); g.translate(x,y); g.scale(s,s);
+    const mist = storm ? '#566980' : '#cce4eb';
+    const middle = storm ? '#738598' : '#edf6f5';
+    const white = storm ? '#a5b3bb' : '#fffef2';
+    const shape='M-122 15Q-130 4 -109 0Q-113 -16 -90 -17Q-78 -37 -56 -26Q-47 -61 -15 -56Q3 -59 15 -40Q39 -52 55 -29Q84 -34 88 -14Q115 -18 120 0Q144 5 133 14Q105 25 62 24Q11 31 -24 24Q-77 30 -122 15Z';
+    path(shape,grad(0,-55,0,31,[[0,white],[.45,middle],[1,mist]]));
+    path('M-107 0Q-99 -16 -86 -12Q-73 -31 -56 -21Q-65 -16 -66 -6Q-86 -11 -91 -1Z',white);
+    path('M-50 -32Q-40 -59 -18 -53Q1 -55 12 -38Q-12 -52 -28 -36Q-39 -39 -50 -32Z',white);
+    path('M-91 18Q-65 17 -57 9Q-41 23 -17 12Q9 28 30 15Q55 26 92 13Q111 19 127 11Q123 25 65 24Q14 30 -22 24Q-53 29 -91 18Z',mist);
+    g.restore();
+  }
+  // Each distant ridge has a sunlit face and a shaded face at its peaks.
+  function ridge(offset,y,span,relief,seed,colors,snow=false) {
+    const first = Math.floor(offset/span)-2, count = Math.ceil(1200/span)+5;
+    const pts = [];
+    for(let j=first;j<first+count;j++) {
+      const x = j*span-offset;
+      pts.push([x,y-relief*(.55+noise(j,seed)*.45)], [x+span*.24,y-relief*(.27+noise(j,seed+1)*.22)], [x+span*.41,y-relief*(.34+noise(j,seed+2)*.29)], [x+span*.65,y-relief*.14]);
+    }
+    polygon([...pts,[1500,height+500],[-500,height+500]], colors[0]);
+    for(let i=0;i<pts.length-3;i+=4){
+      const [x,peak]=pts[i], [nx,ny]=pts[i+1];
+      polygon([[x,peak],[nx,ny],pts[i+2],pts[i+3],[x+span*.34,y+5],[x+span*.13,peak+relief*.45],[x+span*.17,peak+relief*.41]],colors[1]);
+      if(snow){
+        polygon([[x-span*.13,peak+relief*.21],[x,peak],[nx,ny],[x+span*.11,peak+relief*.15],[x+span*.12,peak+relief*.24],[x+span*.035,peak+relief*.12],[x-span*.005,peak+relief*.17],[x-span*.03,peak+relief*.12]],'#dcebe8');
+      }
+    }
+  }
+  function airport(a, progress) {
+    if(a<=0) return;
+    g.save(); g.globalAlpha=a;
+    g.translate(0,(1-a)*140);
+    const offset=distance*18;
+    // Airport buildings and tower behind the runway.
+    const x=810-(offset%1800);
+    for(let i=-1;i<=1;i++){
+      g.save();g.translate(x+i*1800,418);
+      path('M-210 25L-200 -3L-179 -13L-10 -13L15 1L21 24Z','#b7c4c0');
+      path('M-200 -3L-177 -12L-15 -12L8 -3Z','#e0e7e0');
+      g.fillStyle='#63808a';g.fillRect(-185,0,184,10);
+      for(let j=-181;j<3;j+=13){g.fillStyle='#dae2db';g.fillRect(j,0,2,10);}
+      path('M32 22L35 -40L48 -40L52 22Z','#dddccf');
+      path('M31 -39L25 -54L56 -54L51 -39Z','#486777','#c4d7d2',2);
+      path('M22 -55L29 -59L52 -59L59 -55Z','#e1e4d8');
+      g.fillStyle='#526473';g.fillRect(40,-71,1.5,12);
+      g.restore();
+    }
+    g.fillStyle='#90a478';g.fillRect(0,440,1200,100);
+    polygon([[0,448],[1200,448],[1200,495],[0,495]],'#75838a');
+    g.fillStyle='#d6ded8';g.fillRect(0,451,1200,1.3);g.fillRect(0,491,1200,2);
+    for(let i=-1;i<20;i++){g.fillStyle='#e7e9db';g.fillRect(i*102-(offset*4)%102,468,54,3);}
+    g.restore();
+  }
+  function landscape(ground, progress) {
+    g.save();g.scale(width/1200,height/520);
+    g.fillStyle=grad(0,0,0,520,[[0,'#64b5d6'],[.49,'#b5e1e9'],[.78,'#eaf0d9'],[1,'#bdd8be']]);g.fillRect(0,0,1200,520);
+    const glow=g.createRadialGradient(855,142,1,855,142,345);
+    glow.addColorStop(0,'#fff3c86b');glow.addColorStop(1,'#fff4ce00');g.fillStyle=glow;g.fillRect(0,0,1200,490);
+    const drift=distance*.75;
+    [[80,100,.47],[330,153,.38],[619,74,.49],[934,144,.52],[1130,49,.53],[440,214,.28],[1190,219,.26]].forEach(([x,y,s])=>{
+      const xx=((x-drift)%1480+1480)%1480;g.globalAlpha=.82;puff(xx-85,y,s);
+    });g.globalAlpha=1;
+    ridge(distance*.62,377,210,115,2,['#aec9c9','#9dbdc3'],true);
+    ridge(distance*.95+71,400,248,130,8,['#8fb3b5','#7fa8ac'],true);
+    ridge(distance*1.4+29,425,170,102,5,['#77a09e','#6b9493']);
+    const land=grad(0,360,0,520,[[0,'#b8c6a0'],[.6,'#a9bd85'],[1,'#8fa971']]);
+    path('M0 380Q150 362 290 391T575 385Q757 358 889 377T1200 362V520H0Z',land);
+    // Agricultural strips follow the valley floor; the river widens into the foreground.
+    for(let i=0;i<42;i++){
+      const y=394+noise(i,7)*135, scale=(y-355)/135;
+      const x=((noise(i,5)*1460-distance*(.9+scale*1.2))%1460+1460)%1460-130;
+      const w=(30+noise(i,9)*80)*scale;
+      polygon([[x,y],[x+w,y-2*scale],[x+w+20*scale,y+5*scale],[x+12*scale,y+8*scale]],['#c0c497','#9eb585','#c7ca9e','#86a77c'][i%4]);
+    }
+    g.save();g.translate(-13*Math.sin(distance*.004),0);
+    const river='M748 376C890 381 923 387 811 395C694 404 500 409 583 424C646 436 833 445 819 468C805 490 698 502 662 520H429C491 496 691 479 707 464C720 446 527 440 504 425C465 400 712 401 804 391C883 384 816 381 748 376Z';
+    path(river,'#d0d7b1','#d3d8b4',7);path(river,grad(0,385,0,518,[[0,'#a5ceca'],[.5,'#83c0c2'],[1,'#68abb7']]));
+    path('M540 421Q521 411 647 404M753 463Q787 449 674 438M592 500Q638 489 672 483',null,'#c7e1d8',2);
+    g.restore();
+    for(let i=0;i<125;i++){
+      const X = noise(i,2)*1490, y=385+noise(i,3)*127;
+      const x=((X-distance*(1.4+(y-385)/85))%1490+1490)%1490-100;
+      if(x>415 && x<920)continue;
+      const h=(.5+noise(i,4))*(2+(y-385)*.056);
+      for(let j=0;j<4;j++){const u=x+j*h*.86; polygon([[u,y],[u+h*.35,y-h*(1+noise(j,i)*.5)],[u+h*.72,y]],'#648b77');}
+    }
+    airport(ground,progress);
+    g.restore();
+  }
+  function engine(x,y,size) {
+    g.save();g.translate(x,y);g.scale(size,size);
+    path('M-38 -13Q-42 -18 -14 -19L21 -18Q41 -16 41 0Q40 16 21 17L-18 13Q-39 9 -38 -13Z',grad(0,-19,0,17,[[0,'#b8d5dd'],[.27,'#f6faf7'],[.56,'#b5cad3'],[.87,'#718c9e'],[1,'#536f83']]),'#608195',1);
+    oval(28,-.2,13.7,16.8,'#d5e1e3',-.12);
+    oval(30,-1,10.8,13.4,'#344b5a',-.12);
+    oval(32,-1,7.7,10,'#203b51',-.12);
+    oval(32,0,2,2.5,'#9bb0b5');
+    g.restore();
+  }
+  function plane(x,y,scale,pitch,gear) {
+    g.save();g.translate(x,y);g.rotate(pitch);g.scale(scale,scale);g.lineJoin='round';
+    const steel=grad(0,-60,0,63,[[0,'#f7faf2'],[.52,'#d3e3e4'],[1,'#7892a5']]);
+    // Far wing and far engine.
+    path('M-18 -3L-102 -103L-89 -107L41 -13L63 9Z',steel,'#738d9e',1.3);
+    path('M-102 -103L-111 -117L-109 -124L-89 -107Z','#285a80');
+    engine(-28,-42,.65);
+    // Fin and horizontal tailplanes.
+    path('M-196 -13L-214 -96Q-214 -100 -207 -100L-187 -98Q-183 -97 -180 -92L-125 -11Z',grad(-220,-90,-145,-16,[[0,'#153f61'],[1,'#316f91']]),'#355c76',1.3);
+    path('M-207 -69L-193 -73L-166 -48L-203 -52Z','#f1ae63');
+    path('M-201 -47L-179 -50L-161 -42L-199 -38Z','#f4eee0');
+    path('M-168 -14L-220 -48L-209 -48L-133 -18Z',steel,'#819ba9',1.2);
+    if(gear>.02){
+      g.save();g.translate(0,16);g.scale(1,gear);
+      [[-20,18],[141,16]].forEach(([u,v])=>{
+        path('M'+u+' 0l3 '+v+'m-3 -12l-8 12',null,'#657e87',3);
+        oval(u+3,v+4,6.9,7.2,'#303f4c');oval(u+3,v+4,3,3,'#9eadb0');});
+      g.restore();
+    }
+    const body='M-238 -18Q-224 -22 -196 -22L-51 -21Q27 -22 105 -16Q143 -14 161 -7Q173 -2 183 8Q206 15 211 22Q215 29 195 34Q172 40 125 38Q59 35 -22 23Q-110 12 -181 -5L-227 -13Q-241 -16 -238 -18Z';
+    path(body,grad(0,-22,-6,36,[[0,'#fffff5'],[.27,'#f2f5eb'],[.53,'#dce5e4'],[.7,'#c3d3d8'],[.87,'#9fb6c2'],[1,'#7c98ab']]),'#6d8b9b',1.4);
+    g.save();g.clip(new Path2D(body));
+    path('M-250 -17Q-59 8 55 21Q127 30 225 27L221 49Q65 58 -250 -12Z',grad(0,0,0,40,[[0,'#427d99'],[1,'#265774']]));
+    path('M-220 -13Q-51 10 82 23Q143 28 208 23Q154 32 90 27Q-65 12 -220 -13Z','#e9aa63');
+    g.restore();
+    // Doors, cabin windows, windshield and fuselage seams.
+    for(const i of [-126,116]){
+      const yy=i<0?-15:-6; g.save();g.translate(i,yy);g.rotate(.086);
+      path('M0 3Q0 0 3 0H7Q9 0 9 3V15H0Z',null,'#87a0aa',.9);
+      g.restore();
+    }
+    for(let i=0;i<30;i++){
+      const u=-146+i*8.6;if((u>-129&&u<-113)||u>108)continue;
+      const v=-12+(u+146)*.059;oval(u,v,2.25,3.15,'#46687a',-.08);
+      oval(u-.35,v-.7,1.35,1.75,'#6d8d9a',-.08);
+    }
+    path('M145 -5L154 -3L158 3L150 2Z M157 -2L164 0L172 6L161 4Z M167 1Q175 5 182 10L174 8Z','#31556b');
+    path('M-163 -7L-218 11L-231 8L-187 -15Z',steel,'#829ba8',1.1);
+    // Near swept wing, with separate flap tracks, winglet, pylon and nacelle.
+    path('M-21 2Q-4 3 22 11L-151 80L-177 81L-127 49Z',grad(-64,0,-52,84,[[0,'#7897a8'],[.15,'#c0d2d8'],[.38,'#eff3eb'],[.75,'#d6e2e1'],[1,'#afc5cc']]),'#7c97a6',1.3);
+    path('M-159 74L-43 25L-20 20 M-82 44L-72 47 M-114 58L-102 60',null,'#92abb5',1.1);
+    path('M-177 81L-188 57L-185 51L-162 74L-150 80Z','#346b88','#628499',1);
+    path('M-185 54L-175 63L-173 68L-183 59Z','#ffc97c');
+    path('M-46 36L-36 46L-13 47L-26 30Z','#829da9');
+    engine(-26,47,.88);
+    g.restore();
+  }
+  function frame(now){
+    const dt=Math.min((now-last)/1000,.08);last=now;
+    const t=(now-since)/1000, p=clamp(t/(mode==='landing'?6:5));
+    const take=mode==='takeoff', land=mode==='landing', parked=mode==='parked';
+    const speed=parked?0:take?3+ease(p/.58)*23:land?26*(1-ease((p-.67)/.33)):mode==='menu'?1.2:18;
+    clock+=dt;distance+=dt*speed*(reduced.matches?.18:1);
+    const ground=parked?1:take?1-ease((p-.54)/.46):land?ease(p/.72):0;
+    landscape(ground,p);
+    const narrow=width/height<1.25;
+    const scale= mode==='menu' ? Math.min(width*(narrow?.75:.46)/450,height*.45/205) : Math.min(width*.55/450,height*.38/205);
+    const gear=parked?1:take?1-ease((p-.64)/.29):land?ease((p-.2)/.42):0;
+    const parkedY=height*.9-42*scale, airY=height*(mode==='menu'?.42:.34);
+    const alt=take?ease((p-.34)/.66):land?1-ease(p/.77):parked?0:1;
+    let y=parkedY+(airY-parkedY)*alt;
+    const turbulence=mode==='storm'&&!reduced.matches?Math.sin(Math.PI*clamp(t/3)):0;
+    if(!reduced.matches)y+=Math.sin(clock*.85)*1.7*alt+Math.sin(clock*14)*2.1*turbulence;
+    const x=width*(mode==='menu'?(narrow?.55:.74):take?.25+.36*ease(p):land?.61+.08*ease(p):parked?.69:.61);
+    const pitch=take?-.115*Math.sin(Math.PI*ease((p-.25)/.75)):land?-.022*Math.sin(p*Math.PI):0;
+    if(ground>.02){
+      g.save();g.globalAlpha=ground*(1-alt)*.22;oval(x,height*.903,scale*165,scale*6,'#334955');g.restore();
+    }
+    if(mode==='storm'){
+      const k=clamp(t/3);
+      g.save();g.globalAlpha=Math.sin(Math.PI*k)*.88;
+      puff(width*(1.35-k*1.7),height*.33,Math.min(width/280,height/130),true);
+      g.restore();
+    }
+    plane(x,y,scale,pitch+Math.sin(clock*9)*.007*turbulence,gear);
+    requestAnimationFrame(frame);
+  }
+  function resize() {
+    const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+    width=Math.max(1,rect.width);height=Math.max(1,rect.height);
+    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);g.setTransform(dpr,0,0,dpr,0,0);
+  }
+  window.flightScene = next => {mode=next;since=performance.now();};
+  new ResizeObserver(resize).observe(canvas);
+  resize();requestAnimationFrame(frame);
+})();
+</script><script>'use strict';
+const $ = id => document.getElementById(id);
+const descriptions = ['Два открытых слога','Три открытых слога','Один закрытый слог','Два слога, второй закрытый'];
+const storageKey = 'rechevoy-reys-v1';
+let settings = {};
+try { settings = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
+let type = [0,1,2,3].includes(settings.type) ? settings.type : 0;
+const toggles = descriptions.map((_,i) => settings.toggles?.[i] === true);
+const custom = settings.custom && typeof settings.custom === 'object' ? settings.custom : {};
+let muted = settings.muted === true;
+let audio, master, timer, group, words;
+const key = () => type+'-'+Number(toggles[type]);
+function save() {
+  try { localStorage.setItem(storageKey, JSON.stringify({type,toggles,custom,muted})); } catch {}
+}
+function wordList() {
+  const list = custom[key()];
+  if (Array.isArray(list) && list.length === 18 && new Set(list).size === 18 && list.every(w => typeof w === 'string' && validWord(w,type,toggles[type]) && (!toggles[type] || /[еёюяи]/.test(w)))) return list.slice();
+  return banks[type][Number(toggles[type])].slice();
+}
+function refresh() {
+  [...$('types').children].forEach((card,i) => {
+    card.classList.toggle('active',i === type);
+    card.querySelector('[type=radio]').checked = i === type;
+  });
+  $('ticketType').textContent = 'Тип '+(type+1);
+}
+descriptions.forEach((description,i) => {
+  const card = document.createElement('div');
+  card.className = 'choice';
+  card.innerHTML = '<label class="pick"><input type="radio" name="structure">Тип '+(i+1)+'</label><p class="desc">'+description+'</p><label class="switchline">Гласные второго ряда<input type="checkbox" role="switch" aria-label="Гласные второго ряда для типа '+(i+1)+'"></label>';
+  const [radio,toggle] = card.querySelectorAll('input');
+  radio.onchange = () => {type=i;refresh();save();};
+  toggle.checked = toggles[i];
+  toggle.onchange = () => {toggles[i]=toggle.checked;save();};
+  $('types').append(card);
+});
+refresh();
+function soundLabel() {
+  $('sound').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/>'+ (muted?'<path d="m16 9 6 6m0-6-6 6"/>':'<path d="M16 8q4 4 0 8m3-11q7 7 0 14"/>')+'</svg>Звук '+(muted?'выкл.':'вкл.');
+  $('sound').setAttribute('aria-pressed',String(!muted));
+}
+function activateAudio() {
+  try {
+    if (!audio) {
+      audio = new (window.AudioContext || window.webkitAudioContext)();
+      master=audio.createGain();master.connect(audio.destination);
+    }
+    master.gain.value=muted?0:1;
+    if(audio.state==='suspended') audio.resume().catch(()=>{});
+  } catch {}
+}
+$('sound').onclick=()=>{muted=!muted;activateAudio();soundLabel();save();};
+soundLabel();
+function weatherSound() {
+  if(!audio || !master || muted) return;
+  const length=2.6;
+  const buffer=audio.createBuffer(1,Math.ceil(audio.sampleRate*length),audio.sampleRate);
+  const data=buffer.getChannelData(0);
+  for(let i=0;i<data.length;i++) data[i]=Math.random()*2-1;
+  function layer(freq,volume,delay,duration) {
+    const noise=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain();
+    noise.buffer=buffer;filter.type='lowpass';filter.frequency.value=freq;
+    noise.connect(filter);filter.connect(gain);gain.connect(master);
+    const t=audio.currentTime+delay;
+    gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(volume,t+.28);gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
+    noise.start(t);noise.stop(t+duration);
+    noise.onended=()=>{noise.disconnect();filter.disconnect();gain.disconnect();};
+  }
+  layer(1400,.12,0,2.5);layer(145,.7,.55,1.9);
+}
+$('edit').onclick=()=>{
+  $('inputs').replaceChildren();$('error').textContent='';
+  $('hint').textContent='Тип '+(type+1)+'. '+descriptions[type]+'. '+(toggles[type]?'В каждом слове нужна хотя бы одна буква из ряда е, ё, ю, я, и.':'Без букв е, ё, ю, я, и.')+' Каждая строка — один этап.';
+  wordList().forEach((w,i)=>{const input=document.createElement('input');input.value=w;input.setAttribute('aria-label','Слово '+(i+1));input.autocomplete='off';$('inputs').append(input);});
+  $('editor').showModal();
+};
+$('close').onclick=()=>$('editor').close();
+$('wordForm').onsubmit=e=>{
+  e.preventDefault();
+  const inputs=[...$('inputs').children],list=inputs.map(el=>el.value.trim().toLocaleLowerCase('ru').normalize());
+  let message='',first;
+  inputs.forEach((el,i)=>{
+    const w=list[i];
+    let error='';
+    if(!validWord(w,type,toggles[type]) || (toggles[type] && !/[еёюяи]/.test(w))) error='Проверьте структуру и гласные';
+    else if(list.indexOf(w)!==i) error='Это слово уже есть в наборе';
+    el.setAttribute('aria-invalid',String(Boolean(error)));
+    if(error && !first){first=el;message=error+' в поле № '+(i+1)+'.';}
+  });
+  if(first){$('error').textContent=message;first.focus();return;}
+  custom[key()]=list;save();$('editor').close();
+};
+function scene(name,label) {
+  window.flightScene(name);
+  $('status').textContent=label;
+}
+function later(fn,ms){clearTimeout(timer);timer=setTimeout(fn,ms);}
+function progress(n) {
+  $('progress').replaceChildren();
+  for(let i=0;i<6;i++){const mark=document.createElement('i');if(i<n)mark.className='done';$('progress').append(mark);}
+  $('progress').setAttribute('aria-label','Пройдено этапов: '+n+' из 6');
+}
+function readGroup() {
+  scene('cruise','Ровный полёт');
+  $('stage').textContent='ЭТАП '+(group+1)+' ИЗ 6';
+  $('cards').replaceChildren();
+  words.slice(group*3,group*3+3).forEach(w=>{const b=document.createElement('b');b.textContent=w;$('cards').append(b);});
+  $('reading').hidden=false;$('next').focus({preventScroll:true});
+}
+function leg() {
+  scene('cruise','Летим по маршруту');
+  later(()=>{scene('storm','Проходим через тучу');weatherSound();later(readGroup,3000);},1800);
+}
+$('start').onclick=()=>{
+  words=wordList();group=0;activateAudio();
+  document.body.classList.add('playing');$('menu').hidden=true;$('flight').hidden=false;$('status').hidden=false;$('reading').hidden=true;$('finish').hidden=true;$('exit').hidden=false;
+  window.scrollTo(0,0);progress(0);scene('takeoff','Разбег и взлёт');later(leg,5000);
+};
+$('next').onclick=()=>{
+  if($('reading').hidden) return;
+  $('reading').hidden=true;group++;progress(group);
+  if(group<6){leg();return;}
+  scene('landing','Заходим на посадку');
+  later(()=>{scene('parked','В аэропорту');$('finish').hidden=false;$('exit').hidden=true;$('again').focus({preventScroll:true});},6000);
+};
+function menu(){
+  clearTimeout(timer);window.flightScene('menu');if(audio)audio.suspend().catch(()=>{});
+  $('flight').hidden=true;$('status').hidden=true;$('menu').hidden=false;document.body.classList.remove('playing');$('start').focus({preventScroll:true});window.scrollTo(0,0);
+}
+$('exit').onclick=menu;$('again').onclick=menu;
+</script></body></html>
