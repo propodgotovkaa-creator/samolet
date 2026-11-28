@@ -7,12 +7,14 @@ body{background:#f3f5f1;color:#123e45}header{background:#fcfbf6}.brandmark,.tick
 @media(max-width:530px){.hero{width:94%;background:linear-gradient(140deg,#f6faf8d9,transparent 70%)}.chips{gap:4px}.chips span{font-size:11px}.pill,.routeHud{font-size:13px;padding:7px 9px}.routeHud{min-width:120px}.playing #status{font-size:13px}#cards{flex-direction:column}#cards b{font-size:clamp(24px,7.2vw,36px);padding:5px}.playing #controls{grid-template-columns:1fr 1fr;left:6%;right:6%}#controls span{grid-column:1/-1}#controls button{min-width:0}.playing #reading{padding:18px}}
 @media(prefers-reduced-motion:reduce){.playing #reading,.playing #finish{animation:none}}
 body:not(.playing) .sky{height:clamp(250px,48vh,520px)}.layout{max-width:980px;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:25px}.layout .selectLabel{margin:0 0 6px}.typePanel{border:0;background:transparent;padding:0;margin:0}.typePanel .switchline{border:0;padding:0;gap:16px;justify-content:flex-start}.actions{display:flex;align-items:center;gap:15px}.actions .pill{display:flex;align-items:center;gap:4px;font-size:14px}.actions svg{width:18px;height:18px}.playing #progress{margin:0}.routeHud{align-self:center}.playing #finish .primary{margin-top:18px}@media(max-width:780px){.layout{grid-template-columns:1fr}.actions{flex-wrap:wrap}.actions .primary{margin-left:auto}}
+.playing #reading{width:min(530px,94vw)}#cards{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}#cards b{white-space:nowrap;overflow-wrap:normal;line-height:1.18;padding:.14em .24em;font-size:clamp(26px,min(8vw,6.8vh),48px)}.routeHud{position:absolute;left:50%;transform:translateX(-50%)}#rules{max-width:480px}#rules ol{padding-left:1.6em;margin:1em 0 1.4em}#rules li{padding-left:.25em;margin:.7em 0}#rules .primary{width:100%}
+@media(max-height:410px){.playing #reading{padding:10px;max-height:94dvh}.playing #reading h2{font-size:21px}#cards{margin:6px 0;gap:3px}}
 </style></head><body>
 <main><section class="sky"><canvas id="scenery" aria-label="Пассажирский самолёт над речной долиной"></canvas></section>
 <div id="menu" class="layout"><section class="settings"><label class="selectLabel" for="types">Слоговая структура по Марковой</label><select id="types"></select><div class="typePanel"><div id="vowels"></div></div></section>
-<div class="actions"><button class="edit" id="edit">Изменить слова</button><button id="sound" class="pill" aria-label="Звук"></button><button class="primary" id="start">Начать полёт</button></div></div>
-<section id="flight" hidden><div class="hud"><button id="exit" class="pill">В меню</button><div class="routeHud"><div id="progress"></div></div><button id="flySound" class="pill"></button></div><div id="controls" hidden><button id="up" aria-label="Поднять самолёт">↑ <b>Вверх</b></button><button id="down" aria-label="Снизить самолёт">↓ <b>Вниз</b></button></div><div id="reading" role="dialog" aria-labelledby="readTitle" hidden><h2 id="readTitle">Прочитай слова</h2><div id="cards"></div><button id="next" class="primary">Летим дальше</button></div><div id="finish" hidden><h2>Отлично! Самолёт долетел до аэропорта!</h2><button class="primary" id="again">Новый полёт</button></div></section>
-</main><dialog id="editor"><form id="wordForm"><div class="dialoghead"><h2>Слова для полёта</h2><button type="button" id="close" aria-label="Закрыть">×</button></div><p id="hint"></p><div id="inputs"></div><p role="alert" id="error"></p><button class="primary">Сохранить слова</button></form></dialog>
+<div class="actions"><button class="edit" id="edit">Изменить слова</button><button class="primary" id="start">Начать полёт</button></div></div>
+<section id="flight" hidden><div class="hud"><button id="exit" class="pill">В меню</button><div class="routeHud"><div id="progress"></div></div></div><div id="controls" hidden><button id="up" aria-label="Поднять самолёт">↑ <b>Вверх</b></button><button id="down" aria-label="Снизить самолёт">↓ <b>Вниз</b></button></div><div id="reading" role="dialog" aria-labelledby="readTitle" hidden><h2 id="readTitle">Прочитай слова</h2><div id="cards"></div><button id="next" class="primary">Летим дальше</button></div><div id="finish" hidden><h2>Отлично! Самолёт долетел до аэропорта!</h2><button class="primary" id="again">Новый полёт</button></div></section>
+</main><dialog id="rules" aria-labelledby="rulesTitle"><h2 id="rulesTitle">Правила игры</h2><ol><li>Управляй самолётом кнопками «Вверх» и «Вниз» или стрелками ↑ и ↓ на клавиатуре.</li><li>Попробуй облететь тучу. Если попадёшь внутрь, самолёт немного покачается и полетит дальше.</li><li>После каждой тучи прочитай три слова. Затем педагог нажмёт «Летим дальше».</li></ol><button class="primary" id="takeoff">Взлетаем</button></dialog><dialog id="editor"><form id="wordForm"><div class="dialoghead"><h2>Слова для полёта</h2><button type="button" id="close" aria-label="Закрыть">×</button></div><p id="hint"></p><div id="inputs"></div><p role="alert" id="error"></p><button class="primary">Сохранить слова</button></form></dialog>
 <script>const descriptions = [
   'Два открытых слога',
   'Три открытых слога',
@@ -257,7 +259,8 @@ function validWord(word, type, second) {
     const old=level;level += (target-level)*(1-Math.exp(-dt*4.2));
     const airY=menu?h*(w<650?.65:.45):landing?landingHeight*h:level*h;
     const flyY=mix(groundCenter,airY,lift);
-    const turbulence=quiet.matches?0:Math.sin(clock*27)*bump*2.4;
+    const sway = quiet.matches ? 0 : bump;
+    const turbulence = Math.sin(clock*10)*sway*Math.min(5,h*.008);
     const bob=quiet.matches?0:Math.sin(clock*1.12)*1.3*lift;
     const tilt=takeoff?-.09*Math.sin(ease((t-.24)/.76)*Math.PI):landing?-.026*Math.sin(t*Math.PI):quiet.matches?0:clamp((level-old)/Math.max(dt,.001),-.6,.6)*.14;
     const gear=parked?1:takeoff?1-ease((t-.55)/.27):landing?ease((t-.28)/.35):0;
@@ -268,11 +271,11 @@ function validWord(word, type, second) {
         const age=elapsed-c.start;
         if(age<0) continue;
         if(c.level===null)c.level=level;
-        const x=w*mix(1.10,-.26,age/5);
+        const x=w*mix(1.10,-.26,age/6.25);
         const dx=(x-flyX)/(cloudWidth*.38+size*.34);
         const dy=(c.level*h-flyY)/(cloudWidth*.16+ph*.25);
         if(dx*dx+dy*dy<1 && !c.hit){
-          c.hit=true;bump=1;window.dispatchEvent(new Event('turbulence'));
+          c.hit=true;bump=1.35;
         }
         if(c.hit && dx*dx+dy*dy<1) frontCloud=[c,cloudWidth,x];
         else drawObstacle(c,cloudWidth,x);
@@ -281,9 +284,26 @@ function validWord(word, type, second) {
         }
       }
     }
-    drawPlane(flyX,flyY+bob+turbulence,size,ph,tilt,gear,ground*(1-lift));
+    drawPlane(flyX,flyY+bob+turbulence,size,ph,tilt+Math.sin(clock*8)*sway*.035,gear,ground*(1-lift));
     if(frontCloud){
       ctx.save();ctx.globalAlpha=.78;drawObstacle(...frontCloud);ctx.restore();
+    }
+    if(bump>0 && phase==='leg'){
+      const veil=ctx.createRadialGradient(flyX,flyY,0,flyX,flyY,w*.62);
+      const opacity=Math.sin(Math.PI*Math.min(1,bump/1.35));
+      veil.addColorStop(0,'rgba(213,225,237,'+opacity*.34+')');
+      veil.addColorStop(1,'rgba(85,107,131,0)');
+      ctx.fillStyle=veil;ctx.fillRect(0,0,w,h);
+      if(!quiet.matches){
+        ctx.save();ctx.strokeStyle='rgba(222,234,247,'+opacity*.52+')';
+        ctx.lineWidth=Math.max(1,w*.0011);ctx.beginPath();
+        for(let i=0;i<40;i++){
+          const x=((i*.618-clock*.65)%1+1)%1*w;
+          const y=((i*.414+clock*.38)%1)*h;
+          ctx.moveTo(x,y);ctx.lineTo(x-w*.013,y+h*.011);
+        }
+        ctx.stroke();ctx.restore();
+      }
     }
     requestAnimationFrame(frame);
   }
@@ -312,11 +332,10 @@ try { settings = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
 let type = Number.isInteger(settings.type) && settings.type >= 0 && settings.type < descriptions.length ? settings.type : 0;
 const toggles = descriptions.map((_,i) => i < 4 && settings.toggles?.[i] === true);
 const custom = settings.custom && typeof settings.custom === 'object' ? settings.custom : {};
-let muted = settings.muted === true;
-let audio, master, timer, group, words;
+let timer, group, words;
 const key = () => type+'-'+Number(toggles[type]);
 function save() {
-  try { localStorage.setItem(storageKey, JSON.stringify({type,toggles,custom,muted})); } catch {}
+  try { localStorage.setItem(storageKey, JSON.stringify({type,toggles,custom})); } catch {}
 }
 function wordList() {
   const defaults = banks[type][Number(toggles[type])];
@@ -342,41 +361,6 @@ descriptions.forEach((description,i)=>{
 });
 $('types').onchange=()=>{type=Number($('types').value);save();refresh();};
 refresh();
-function soundLabel() {
-  $('sound').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/>'+ (muted?'<path d="m16 9 6 6m0-6-6 6"/>':'<path d="M16 8q4 4 0 8m3-11q7 7 0 14"/>')+'</svg>Звук '+(muted?'выкл.':'вкл.');
-  $('flySound').textContent=muted?'Звук выкл.':'Звук вкл.';
-  $('sound').setAttribute('aria-pressed',String(!muted));
-}
-function activateAudio() {
-  try {
-    if (!audio) {
-      audio = new (window.AudioContext || window.webkitAudioContext)();
-      master=audio.createGain();master.connect(audio.destination);
-    }
-    master.gain.value=muted?0:1;
-    if(audio.state==='suspended') audio.resume().catch(()=>{});
-  } catch {}
-}
-$('sound').onclick=()=>{muted=!muted;activateAudio();soundLabel();save();};
-$('flySound').onclick=()=>$('sound').click();
-soundLabel();
-function weatherSound() {
-  if(!audio || !master || muted) return;
-  const length=2.6;
-  const buffer=audio.createBuffer(1,Math.ceil(audio.sampleRate*length),audio.sampleRate);
-  const data=buffer.getChannelData(0);
-  for(let i=0;i<data.length;i++) data[i]=Math.random()*2-1;
-  function layer(freq,volume,delay,duration) {
-    const noise=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain();
-    noise.buffer=buffer;filter.type='lowpass';filter.frequency.value=freq;
-    noise.connect(filter);filter.connect(gain);gain.connect(master);
-    const t=audio.currentTime+delay;
-    gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(volume,t+.28);gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
-    noise.start(t);noise.stop(t+duration);
-    noise.onended=()=>{noise.disconnect();filter.disconnect();gain.disconnect();};
-  }
-  layer(1400,.12,0,2.5);layer(145,.7,.55,1.9);
-}
 $('edit').onclick=()=>{
   $('inputs').replaceChildren();$('error').textContent='';
   $('hint').textContent='Тип '+(type+1)+'. '+descriptions[type]+'. '+(type>=4?'':toggles[type]?'В каждом слове нужна хотя бы одна буква из ряда е, ё, ю, я, и.':'Без букв е, ё, ю, я, и.');
@@ -419,7 +403,7 @@ function leg() {
   scene('leg');
 }
 window.addEventListener('legdone',()=>{if(!$('controls').hidden)readGroup();});
-window.addEventListener('turbulence',weatherSound);
+
 function steer(direction) {
   if(!$('controls').hidden) window.steerFlight(direction);
 }
@@ -439,9 +423,11 @@ document.addEventListener('keydown',e=>{
   if($('controls').hidden || !['ArrowUp','ArrowDown'].includes(e.key))return;
   e.preventDefault();steer(e.key==='ArrowUp'?-1:1);
 });
-$('start').onclick=()=>{
+$('start').onclick=()=>$('rules').showModal();
+$('takeoff').onclick=()=>{
+  $('rules').close();
   if(!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
-  words=wordList();group=0;activateAudio();
+  words=wordList();group=0;
   document.body.classList.add('playing');$('menu').hidden=true;$('flight').hidden=false;$('reading').hidden=true;$('finish').hidden=true;$('exit').hidden=false;
   window.scrollTo(0,0);progress(0);scene('takeoff');later(leg,5000);
 };
@@ -453,7 +439,7 @@ $('next').onclick=()=>{
   later(()=>{scene('parked');$('finish').hidden=false;$('exit').hidden=true;$('again').focus({preventScroll:true});},6000);
 };
 function menu(){
-  clearTimeout(timer);$('controls').hidden=true;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});window.flightScene('menu');if(audio)audio.suspend().catch(()=>{});
+  clearTimeout(timer);$('controls').hidden=true;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});window.flightScene('menu');
   $('flight').hidden=true;$('menu').hidden=false;document.body.classList.remove('playing');$('start').focus({preventScroll:true});window.scrollTo(0,0);
 }
 $('exit').onclick=menu;$('again').onclick=menu;
